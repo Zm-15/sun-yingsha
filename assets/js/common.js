@@ -73,17 +73,9 @@
     });
   }
 
-  /* 页脚年份 */
-  function initYear() {
-    $$("[data-year]").forEach(function (el) {
-      el.textContent = String(new Date().getFullYear());
-    });
-  }
-
   d.addEventListener("DOMContentLoaded", function () {
     markCurrent();
     initNav();
-    initYear();
   });
 
   w.Archive = {

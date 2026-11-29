@@ -101,6 +101,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section {
   padding-top: 64px;
 }
+/* 页脚已去掉，底部留一点空白收尾 */
+main { padding-bottom: 64px; }
 /* 从别处跳锚点过来时，别被顶栏盖住 */
 section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 .section__head {
@@ -1075,61 +1077,11 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   max-width: 44em;
 }
 
-/* ===== 08 页脚 ===== */
-.site-foot {
-  margin-top: 76px;
-  border-top: 1px solid var(--line);
-  background: #fff;
-}
-.foot__inner {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 34px var(--pad) 26px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 32px;
-}
-.foot__name {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: 17px;
-  letter-spacing: 0.03em;
-}
-.foot__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-}
-.foot__nav a {
-  font-size: 13px;
-  color: var(--ink-2);
-  text-decoration: none;
-  padding: 2px 0;
-}
-.foot__nav a:hover { color: var(--accent); }
-.foot__bottom {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 14px var(--pad) 26px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  justify-content: space-between;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--mute);
-  letter-spacing: 0.04em;
-}
-
 /* ===== 09 响应式 ===== */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; gap: 40px; align-items: start; padding: 56px 0 48px; }
   .hero .portrait { max-width: 440px; margin: 6px auto 0; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .foot__inner { gap: 12px 24px; }
   .pick { grid-template-columns: 80px 1fr 96px; }
   .pick__go { display: none; }
   .phases { grid-template-columns: repeat(2, 1fr); }
@@ -1226,9 +1178,6 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   .medals td:nth-child(3) { width: 64px; }
   .medals__sub { padding: 12px 4px 0; gap: 4px 12px; }
   .medals__sub span { min-width: 0; }
-
-  .foot__inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 26px; }
-  .foot__bottom { flex-direction: column; gap: 6px; }
 
   .vid__main { grid-template-columns: 1fr; }
   .vid__score { width: 96px; }
