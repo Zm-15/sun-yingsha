@@ -851,7 +851,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 34px 0 0;
+  margin: 44px 0 0;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
   font-family: var(--sans);
