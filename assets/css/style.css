@@ -235,9 +235,9 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 /* ===== 03 首页 ===== */
 .hero {
   display: grid;
-  grid-template-columns: 1.06fr 0.94fr;
+  grid-template-columns: 1fr 1fr;
   gap: 56px;
-  align-items: start;
+  align-items: center;
   padding: 72px 0 60px;
 }
 .hero h1 {
@@ -270,7 +270,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 .hero__meta span { display: inline-flex; align-items: center; gap: 6px; }
 .hero__meta b { color: var(--ink); font-weight: 500; }
 
-/* 首屏照片：竖构图，图注压一条细线 */
+/* 首屏照片：4:3 横构图，图注压一条细线 */
 .portrait {
   margin: 0;
   border-top: 2px solid var(--ink);
@@ -279,7 +279,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: 50% 50%;
 }
