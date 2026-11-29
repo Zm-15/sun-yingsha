@@ -7,6 +7,18 @@
 
   var state = { stage: "all" };
 
+  /* 这条经历对应的比赛录像：站内有片源就跳视频页那一场，没有就给检索入口 */
+  function clipHTML(c) {
+    if (!c) return "";
+    if (c.vid) {
+      return '<a class="tl__clip" href="videos.html#vid-' + esc(c.vid) + '">' +
+        '<b>站内</b>' + esc(c.text) + ' →</a>';
+    }
+    return '<a class="tl__clip" href="https://search.bilibili.com/all?keyword=' +
+      encodeURIComponent(c.keyword) + '" target="_blank" rel="noopener noreferrer">' +
+      '<b>检索</b>' + esc(c.text) + ' →</a>';
+  }
+
   function itemHTML(it) {
     var key = /奥运会|世乒赛|世界杯|世界第一|世界冠军/.test(it.tag) ? " is-key" : "";
     return '<article class="tl__item' + key + '" data-stage="' + esc(it.stage) + '">' +
@@ -18,6 +30,7 @@
       '<span class="tl__tag">' + esc(it.tag) + '</span>' +
       '<h3>' + esc(it.title) + '</h3>' +
       '<p>' + esc(it.text) + '</p>' +
+      clipHTML(it.clip) +
       '</div>' +
       '</article>';
   }

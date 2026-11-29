@@ -1,4 +1,4 @@
-/* 首页：数字条 + 精选比赛 */
+/* 首页：数字条 + 「经历 → 视频」对照表 */
 (function (w, d) {
   "use strict";
   var A = w.Archive;
@@ -17,25 +17,39 @@
     }).join("");
   }
 
-  /* 精选四场：巴黎混双、多哈卫冕、德班首冠、世界杯三连冠 */
-  function renderPicks() {
-    var box = $("#picks");
+  /* 一条经历对应哪场球：vid 走站内锚点，keyword 走 B 站检索 */
+  function clipLink(p) {
+    if (p.vid) {
+      return { href: "videos.html#vid-" + p.vid, label: "站内看 →", ext: false };
+    }
+    return {
+      href: "https://search.bilibili.com/all?keyword=" + encodeURIComponent(p.keyword),
+      label: "B 站找 →",
+      ext: true
+    };
+  }
+
+  function renderPairs() {
+    var box = $("#pairsList");
     if (!box) return;
-    var idx = [4, 6, 2, 7];
-    box.innerHTML = idx.map(function (i) {
-      var m = SYS.matches[i];
-      if (!m) return "";
-      return '<a class="pick" href="matches.html">' +
-        '<span class="pick__date">' + esc(m.date) + '</span>' +
-        '<span class="pick__name">' + esc(m.round) + '<small>' + esc(m.opponent) + '</small></span>' +
-        '<span class="pick__score ' + (m.win ? "is-win" : "is-loss") + '">' + esc(m.score) + '</span>' +
-        '<span class="pick__go">看档案</span>' +
+
+    box.innerHTML = SYS.pairs.map(function (p) {
+      var l = clipLink(p);
+      return '<a class="pair" href="' + l.href + '"' +
+          (l.ext ? ' target="_blank" rel="noopener noreferrer"' : "") + '>' +
+        '<span class="pair__date">' + esc(p.date) +
+          '<span class="pair__stage">' + esc(p.stage) + '</span></span>' +
+        '<span class="pair__body">' +
+          '<b>' + esc(p.moment) + '</b>' +
+          '<small>对应：' + esc(p.clip) + '</small>' +
+        '</span>' +
+        '<span class="pair__go">' + l.label + '</span>' +
         '</a>';
     }).join("");
   }
 
   d.addEventListener("DOMContentLoaded", function () {
     renderKpi();
-    renderPicks();
+    renderPairs();
   });
 })(window, document);

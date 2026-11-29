@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>孙颖莎 · 成长档案｜经历、比分与比赛视频</title>
-<meta name="description" content="孙颖莎的成长档案：从石家庄的小学球台到女单世界第一，按时间整理她的经历、有比分记录的场次，以及可在线观看的比赛录像。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23123a55'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23f4f2ec'/%3E%3C/svg%3E">
+<title>孙颖莎 · 成长档案｜经历与对应比赛视频</title>
+<meta name="description" content="按时间整理孙颖莎的成长经历，每一段能对上录像的，都把对应的那场比赛接在旁边：德班首冠、巴黎混双、多哈卫冕。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23163a55'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -40,7 +40,7 @@
         <p class="eyebrow">2000 — 2026　女单 · 混双</p>
         <h1>从石家庄的一张<em>球台</em><br>到女单世界第一</h1>
         <p class="lead">
-          2000 年出生，5 岁在小学的球台第一次握拍，10 岁进河北省队。这里按时间整理她的经历、比分和能找到的比赛录像。
+          2000 年出生，5 岁第一次握拍。这里按时间整理她的经历，每走到一步能对上录像的，就把那场球接在旁边。
         </p>
         <p class="hero__meta">
           <span>出生 <b>2000.11.04</b></span>
@@ -48,8 +48,8 @@
           <span>打法 <b>右手横板 · 两面反胶</b></span>
         </p>
         <div class="hero__actions">
-          <a class="btn" href="journey.html">看成长时间轴</a>
-          <a class="btn btn--ghost" href="videos.html">看比赛视频</a>
+          <a class="btn" href="#pairs">经历对应的比赛</a>
+          <a class="btn btn--ghost" href="journey.html">完整时间轴</a>
         </div>
       </div>
 
@@ -75,7 +75,22 @@
     <div class="kpi" id="kpi"></div>
   </section>
 
-  <!-- ===== 阶段概览 ===== -->
+  <!-- ===== 经历 → 视频（首页核心） ===== -->
+  <section class="wrap section" id="pairs">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">经历与录像</p>
+        <h2>六段经历，六场能看的球</h2>
+      </div>
+      <a class="section__more" href="videos.html">全部视频入口</a>
+    </div>
+
+    <p class="pairs__note">左边是她走到哪一步，右边是那一步对应的比分和录像。标「站内」的点开就能在页面里试看。</p>
+
+    <div class="pairs" id="pairsList"></div>
+  </section>
+
+  <!-- ===== 四个阶段 ===== -->
   <section class="wrap section">
     <div class="section__head">
       <div>
@@ -86,7 +101,7 @@
     </div>
     <div class="phases">
       <article class="phase">
-        <p class="phase__no">2005 — 2014</p>
+        <p class="phase__no">2000 — 2014</p>
         <h3>启蒙与省队</h3>
         <p>5 岁在小学球台开始，10 岁进河北省队，此后六年都在这里练。</p>
       </article>
@@ -108,26 +123,21 @@
     </div>
   </section>
 
-  <!-- ===== 精选比赛 ===== -->
+  <!-- ===== 三个入口 ===== -->
   <section class="wrap section">
-    <div class="section__head">
-      <div>
-        <p class="eyebrow">有比分记录的场次</p>
-        <h2>四场值得回看的球</h2>
-      </div>
-      <a class="section__more" href="matches.html">全部战绩</a>
-    </div>
-    <div class="picks" id="picks"></div>
-  </section>
-
-  <!-- ===== 视频入口 ===== -->
-  <section class="wrap section">
-    <div class="vid-cta">
-      <div>
-        <h3>比赛录像都在这里</h3>
-        <p>五场可站内试看，三场只给检索入口。视频版权归 B 站与各版权方。</p>
-      </div>
-      <a class="btn btn--light" href="videos.html">进入视频档案</a>
+    <div class="entries">
+      <a href="journey.html">
+        <b>成长历程</b>
+        <small>20 条时间轴，可按阶段筛选</small>
+      </a>
+      <a href="matches.html">
+        <b>战绩档案</b>
+        <small>9 场有比分记录的比赛</small>
+      </a>
+      <a href="videos.html">
+        <b>比赛视频</b>
+        <small>5 场站内试看 · 3 场检索</small>
+      </a>
     </div>
   </section>
 </main>

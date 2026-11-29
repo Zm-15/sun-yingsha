@@ -12,7 +12,7 @@
   }
 
   function vidHTML(v) {
-    return '<article class="vid" data-id="' + esc(v.id) + '">' +
+    return '<article class="vid" id="vid-' + esc(v.id) + '" data-id="' + esc(v.id) + '">' +
       '<div class="vid__main">' +
       '<div class="vid__score"><b>' + esc(v.score) + '</b><span>' + esc(v.date) + '</span></div>' +
       '<div class="vid__body">' +

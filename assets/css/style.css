@@ -7,16 +7,16 @@
 
 /* ===== 01 变量与基础 ===== */
 :root {
-  --paper: #f4f2ec;
-  --paper-2: #eeebe2;
-  --card: #fbfaf6;
+  --paper: #ffffff;
+  --paper-2: #f7f7f8;
+  --card: #ffffff;
   --ink: #0e1a24;
   --ink-2: #35485a;
   --mute: #6f7f8d;
-  --line: #d9d3c4;
-  --line-soft: #e4dfd2;
-  --table: #123a55;
-  --table-deep: #0a2234;
+  --line: #e5e5e5;
+  --line-soft: #f0f0f0;
+  --table: #16324a;
+  --table-deep: #0d2233;
   --accent: #d9551a;
   --accent-soft: #f0d9cc;
 
@@ -101,6 +101,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section {
   padding-top: 64px;
 }
+/* 从别处跳锚点过来时，别被顶栏盖住 */
+section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 .section__head {
   display: flex;
   align-items: flex-end;
@@ -140,7 +142,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(244, 242, 236, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid var(--line);
   backdrop-filter: saturate(1.2) blur(6px);
 }
@@ -268,22 +270,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__meta span { display: inline-flex; align-items: center; gap: 6px; }
 .hero__meta b { color: var(--ink); font-weight: 500; }
 
-/* 记分牌（全站签名元素） */
+/* 记分牌：白底 + 一条粗上边线，只有数字是深色 */
 .score {
-  background: var(--table);
-  color: #f7f5ef;
-  padding: 20px 24px 24px;
+  background: #fff;
+  color: var(--ink);
+  padding: 22px 24px 24px;
   position: relative;
-  box-shadow: 0 24px 40px -32px rgba(10, 34, 52, 0.9);
-}
-.score::after {
-  content: "";
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 8px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.75);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .score__head {
   display: flex;
@@ -293,7 +287,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(247, 245, 239, 0.66);
+  color: var(--mute);
 }
 .score__nums {
   display: flex;
@@ -305,15 +299,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: clamp(46px, 5vw, 62px);
   line-height: 1;
   letter-spacing: -0.02em;
+  color: var(--table);
 }
 .score__nums i {
   font-style: normal;
   font-size: 30px;
-  color: rgba(247, 245, 239, 0.4);
+  color: #c9ced4;
 }
 .score__who {
   font-size: 13px;
-  color: rgba(247, 245, 239, 0.88);
+  color: var(--ink-2);
 }
 .score__rows {
   display: flex;
@@ -322,10 +317,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-top: 16px;
   font-family: var(--mono);
   font-size: 11px;
-  color: rgba(247, 245, 239, 0.62);
+  color: var(--mute);
 }
 .score__rows span {
-  border: 1px solid rgba(247, 245, 239, 0.24);
+  border: 1px solid var(--line);
   padding: 1px 6px;
 }
 .score__tag {
@@ -381,17 +376,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 1.6;
 }
 
-/* 三段概览 */
+/* 三段概览：只用上边线分隔，不铺底色 */
 .phases {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
+  gap: 0 32px;
   margin-top: 28px;
 }
 .phase {
-  background: var(--paper);
-  padding: 26px 24px 28px;
+  padding: 22px 0 4px;
+  border-top: 1px solid var(--line);
 }
 .phase__no {
   font-family: var(--mono);
@@ -455,16 +449,93 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   letter-spacing: 0.08em;
 }
 
+/* 经历 → 视频 对照（首页核心区） */
+.pairs {
+  margin-top: 24px;
+  border-top: 1px solid var(--ink);
+}
+.pairs__note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--mute);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 108px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--line-soft);
+  text-decoration: none;
+  transition: background 0.16s ease;
+}
+.pair:hover { background: #fafafa; }
+.pair__date {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--mute);
+  letter-spacing: 0.04em;
+}
+.pair__stage {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.pair__body b {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.pair__body small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.pair__go {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+.pair:hover .pair__go { color: var(--accent); border-color: var(--accent); }
+
+/* 首页底部三个入口 */
+.entries {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 32px;
+  margin-top: 26px;
+}
+.entries a {
+  display: block;
+  padding: 20px 0 6px;
+  border-top: 1px solid var(--ink);
+  text-decoration: none;
+}
+.entries b { display: block; font-size: 16px; font-weight: 500; }
+.entries small { display: block; margin-top: 5px; font-size: 12.5px; color: var(--mute); }
+.entries a:hover b { color: var(--accent); }
+
 /* 视频入口 */
 .vid-cta {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 28px;
   align-items: center;
-  background: var(--table-deep);
-  color: #f7f5ef;
-  padding: 40px 40px 42px;
+  padding: 32px 0 34px;
   margin-top: 32px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .vid-cta h3 {
   font-size: 24px;
@@ -472,7 +543,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .vid-cta p {
   font-size: 13.5px;
-  color: rgba(247, 245, 239, 0.72);
+  color: var(--mute);
   max-width: 40em;
 }
 .vid-cta .btn { justify-self: start; }
@@ -499,9 +570,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .btn--ghost:hover { background: var(--ink); color: #f7f5ef; border-color: var(--ink); }
 .btn--light {
-  background: #f7f5ef;
-  border-color: #f7f5ef;
-  color: var(--table-deep);
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
 }
 .btn--light:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn--sm { padding: 7px 13px; font-size: 12.5px; }
@@ -535,9 +606,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .chip:hover { border-color: var(--ink-2); color: var(--ink); }
 .chip[aria-pressed="true"] {
-  background: var(--table);
-  border-color: var(--table);
-  color: #f7f5ef;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 .chip__range {
   font-family: var(--mono);
@@ -566,7 +637,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: 96px 1fr;
   gap: 30px;
-  padding: 26px 0 28px;
+  padding: 21px 0 23px;
   border-bottom: 1px solid var(--line-soft);
 }
 .tl__side {
@@ -611,6 +682,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--accent);
   border-color: var(--accent);
   color: #f7f5ef;
+}
+
+/* 经历下面挂的那场球 */
+.tl__clip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+  padding-bottom: 2px;
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.tl__clip:hover { color: var(--accent); border-color: var(--accent); }
+.tl__clip b {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--accent);
 }
 
 /* ===== 05 战绩档案 ===== */
@@ -721,13 +813,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .honors {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
+  gap: 0 32px;
   margin-top: 26px;
 }
 .honor {
-  background: var(--paper);
-  padding: 24px 24px 26px;
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--line);
 }
 .honor h3 {
   font-size: 15px;
@@ -779,6 +870,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .vid {
   border-bottom: 1px solid var(--line-soft);
+  scroll-margin-top: 84px;
+}
+/* 从经历页跳过来时，那一场会亮一下 */
+.vid:target {
+  background: #fafafa;
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .vid__main {
   display: grid;
@@ -788,20 +885,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: 22px 0;
 }
 .vid__score {
-  background: var(--table);
-  color: #f7f5ef;
-  padding: 14px 8px 13px;
+  background: #fff;
+  color: var(--table);
+  padding: 12px 8px;
   text-align: center;
-  position: relative;
-}
-.vid__score::after {
-  content: "";
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 5px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.7);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .vid__score b {
   display: block;
@@ -816,7 +905,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-family: var(--mono);
   font-size: 9.5px;
   letter-spacing: 0.12em;
-  color: rgba(247, 245, 239, 0.66);
+  color: var(--mute);
   margin-top: 3px;
 }
 .vid__body h3 {
@@ -867,10 +956,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .finder {
-  margin-top: 34px;
-  padding: 28px 30px 30px;
-  background: var(--paper-2);
-  border-left: 3px solid var(--accent);
+  margin-top: 30px;
+  padding: 22px 0 26px;
+  border-bottom: 1px solid var(--line);
 }
 .finder h3 { font-size: 17px; margin-bottom: 6px; }
 .finder > p { font-size: 13px; color: var(--mute); margin-bottom: 16px; }
@@ -987,7 +1075,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-foot {
   margin-top: 76px;
   border-top: 1px solid var(--line);
-  background: var(--paper-2);
+  background: #fff;
 }
 .foot__inner {
   max-width: var(--wrap);
@@ -1139,6 +1227,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .pick__date { grid-column: 1; }
   .pick__score { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   .pick__name { grid-column: 1; }
+
+  /* 经历对照在手机上改为竖排：日期 → 经历 → 入口 */
+  .pair { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
+  .pair__stage { display: inline; margin-left: 10px; }
+  .pair__go { justify-self: start; }
+  .entries { grid-template-columns: 1fr; gap: 0; }
+  .score__tag { position: static; display: inline-block; margin-bottom: 12px; }
 
   .foot__inner { grid-template-columns: 1fr; gap: 26px; padding-top: 34px; }
   .foot__bottom { flex-direction: column; gap: 6px; }
