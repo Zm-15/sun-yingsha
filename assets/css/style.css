@@ -1057,10 +1057,12 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 .foot__inner {
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: 46px var(--pad) 34px;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1.4fr 1fr;
-  gap: 36px;
+  padding: 34px var(--pad) 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
 }
 .foot__name {
   font-family: var(--serif);
@@ -1068,34 +1070,18 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   font-size: 17px;
   letter-spacing: 0.03em;
 }
-.foot__desc {
-  margin-top: 10px;
-  font-size: 12.5px;
-  line-height: 1.8;
-  color: var(--mute);
-  max-width: 24em;
-}
-.foot__h {
-  font-size: 11px;
-  font-family: var(--mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--mute);
-  margin-bottom: 12px;
+.foot__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
 }
 .foot__nav a {
-  display: block;
   font-size: 13px;
   color: var(--ink-2);
   text-decoration: none;
-  padding: 3px 0;
+  padding: 2px 0;
 }
 .foot__nav a:hover { color: var(--accent); }
-.foot__note {
-  font-size: 12.5px;
-  line-height: 1.85;
-  color: var(--mute);
-}
 .foot__bottom {
   max-width: var(--wrap);
   margin: 0 auto;
@@ -1116,7 +1102,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   .hero { grid-template-columns: 1fr; gap: 40px; align-items: start; padding: 56px 0 48px; }
   .hero .portrait { max-width: 440px; margin: 6px auto 0; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .foot__inner { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .foot__inner { gap: 12px 24px; }
   .pick { grid-template-columns: 80px 1fr 96px; }
   .pick__go { display: none; }
   .phases { grid-template-columns: repeat(2, 1fr); }
@@ -1212,7 +1198,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   .medals td:nth-child(2),
   .medals td:nth-child(3) { width: 64px; }
 
-  .foot__inner { grid-template-columns: 1fr; gap: 26px; padding-top: 34px; }
+  .foot__inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 26px; }
   .foot__bottom { flex-direction: column; gap: 6px; }
 
   .vid__main { grid-template-columns: 1fr; }
