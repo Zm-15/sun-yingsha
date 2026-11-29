@@ -1,21 +1,9 @@
-/* 首页：数字条 + 「经历 → 视频」对照表 */
+/* 首页：「经历 → 视频」对照表（奖牌榜是静态 HTML，不走 JS） */
 (function (w, d) {
   "use strict";
   var A = w.Archive;
   var SYS = w.SYS;
   var $ = A.$, esc = A.esc;
-
-  function renderKpi() {
-    var box = $("#kpi");
-    if (!box) return;
-    box.innerHTML = SYS.numbers.map(function (n) {
-      return '<div class="kpi__item">' +
-        '<div class="kpi__num">' + esc(n.value) + '<small>' + esc(n.unit) + '</small></div>' +
-        '<p class="kpi__label">' + esc(n.label) + '</p>' +
-        '<p class="kpi__note">' + esc(n.note) + '</p>' +
-        '</div>';
-    }).join("");
-  }
 
   /* 一条经历对应哪场球：vid 走站内锚点，keyword 走 B 站检索 */
   function clipLink(p) {
@@ -49,7 +37,6 @@
   }
 
   d.addEventListener("DOMContentLoaded", function () {
-    renderKpi();
     renderPairs();
   });
 })(window, document);

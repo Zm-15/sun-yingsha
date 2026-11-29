@@ -237,7 +237,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   display: grid;
   grid-template-columns: 1.06fr 0.94fr;
   gap: 56px;
-  align-items: end;
+  align-items: start;
   padding: 72px 0 60px;
 }
 .hero h1 {
@@ -270,110 +270,87 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 .hero__meta span { display: inline-flex; align-items: center; gap: 6px; }
 .hero__meta b { color: var(--ink); font-weight: 500; }
 
-/* 记分牌：白底 + 一条粗上边线，只有数字是深色 */
-.score {
-  background: #fff;
-  color: var(--ink);
-  padding: 22px 24px 24px;
-  position: relative;
+/* 首屏照片：竖构图，图注压一条细线 */
+.portrait {
+  margin: 0;
   border-top: 2px solid var(--ink);
-  border-bottom: 1px solid var(--line);
 }
-.score__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--mute);
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
-.score__nums {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 16px 0 12px;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: clamp(46px, 5vw, 62px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--table);
-}
-.score__nums i {
-  font-style: normal;
-  font-size: 30px;
-  color: #c9ced4;
-}
-.score__who {
-  font-size: 13px;
-  color: var(--ink-2);
-}
-.score__rows {
+.portrait figcaption {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 6px;
-  margin-top: 16px;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
   color: var(--mute);
-}
-.score__rows span {
-  border: 1px solid var(--line);
-  padding: 1px 6px;
-}
-.score__tag {
-  position: absolute;
-  right: -1px;
-  top: 0;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  padding: 3px 9px;
 }
 
-/* 数字条 */
-.kpi {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
+/* 奖牌榜：四列，只有金牌那列用强调色 */
+.medals {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+  text-align: left;
+}
+.medals th,
+.medals td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: baseline;
+}
+.medals thead th {
   border-bottom: 1px solid var(--line);
-}
-.kpi__item {
-  padding: 26px 24px 24px;
-  border-left: 1px solid var(--line-soft);
-}
-.kpi__item:first-child { border-left: 0; padding-left: 0; }
-.kpi__num {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
   font-family: var(--mono);
-  font-size: 40px;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+}
+.medals tbody th {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.medals th:nth-child(2),
+.medals th:nth-child(3),
+.medals td:nth-child(2),
+.medals td:nth-child(3) {
+  width: 92px;
+  text-align: right;
+}
+.medals td:nth-child(2) {
+  font-family: var(--mono);
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  color: var(--accent);
 }
-.kpi__num small {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 500;
+.medals td:nth-child(3) {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.medals td:last-child {
+  padding-left: 30px;
+  font-size: 12.5px;
   color: var(--mute);
-  letter-spacing: 0;
 }
-.kpi__label {
-  margin-top: 10px;
-  font-size: 13.5px;
-  color: var(--ink);
-}
-.kpi__note {
-  margin-top: 4px;
-  font-size: 11.5px;
-  color: var(--mute);
-  line-height: 1.6;
+.medals thead th:last-child { padding-left: 30px; }
+.medals tfoot th,
+.medals tfoot td {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
 }
 
 /* 三段概览：只用上边线分隔，不铺底色 */
@@ -1137,7 +1114,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 /* ===== 09 响应式 ===== */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; gap: 40px; align-items: start; padding: 56px 0 48px; }
-  .hero .score { max-width: 520px; }
+  .hero .portrait { max-width: 440px; margin: 6px auto 0; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .foot__inner { grid-template-columns: 1fr 1fr; gap: 30px; }
   .pick { grid-template-columns: 80px 1fr 96px; }
@@ -1168,12 +1145,6 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   }
   .nav a::after { display: none; }
   .nav-toggle { display: flex; }
-
-  .kpi { grid-template-columns: 1fr 1fr; }
-  .kpi__item { border-left: 0; padding: 20px 0; border-top: 1px solid var(--line-soft); }
-  .kpi__item:nth-child(1), .kpi__item:nth-child(2) { border-top: 0; }
-  .kpi__item:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line-soft); }
-  .kpi__num { font-size: 34px; }
 
   .phases { grid-template-columns: 1fr; }
   .honors { grid-template-columns: 1fr; }
@@ -1221,8 +1192,6 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   .section__head h2 { font-size: 24px; }
   .page-head { padding: 36px 0 24px; }
 
-  .score { padding: 18px 18px 22px; }
-  .score::after { left: 18px; right: 18px; }
   .pick { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 0; }
   .pick__date { grid-column: 1; }
   .pick__score { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
@@ -1232,8 +1201,16 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   .pair { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
   .pair__stage { display: inline; margin-left: 10px; }
   .pair__go { justify-self: start; }
-  .entries { grid-template-columns: 1fr; gap: 0; }
-  .score__tag { position: static; display: inline-block; margin-bottom: 12px; }
+
+  /* 奖牌榜在手机上去掉「最近一次」列，只留赛事与金银 */
+  .medals th,
+  .medals td { padding: 12px 4px; }
+  .medals th:nth-child(4),
+  .medals td:nth-child(4) { display: none; }
+  .medals th:nth-child(2),
+  .medals th:nth-child(3),
+  .medals td:nth-child(2),
+  .medals td:nth-child(3) { width: 64px; }
 
   .foot__inner { grid-template-columns: 1fr; gap: 26px; padding-top: 34px; }
   .foot__bottom { flex-direction: column; gap: 6px; }
