@@ -353,6 +353,33 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   font-weight: 700;
 }
 
+/* 女单金牌的来历：一行小注，接在奖牌榜下面 */
+.medals__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 18px;
+  padding: 14px 10px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+.medals__sub strong {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.medals__sub span { min-width: 0; }
+.medals__sub-go {
+  white-space: nowrap;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
 /* 三段概览：只用上边线分隔，不铺底色 */
 .phases {
   display: grid;
@@ -1197,6 +1224,8 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   .medals th:nth-child(3),
   .medals td:nth-child(2),
   .medals td:nth-child(3) { width: 64px; }
+  .medals__sub { padding: 12px 4px 0; gap: 4px 12px; }
+  .medals__sub span { min-width: 0; }
 
   .foot__inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 26px; }
   .foot__bottom { flex-direction: column; gap: 6px; }
