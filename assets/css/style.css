@@ -997,7 +997,6 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   border-bottom: 1px solid var(--line);
 }
 .finder h3 { font-size: 17px; margin-bottom: 6px; }
-.finder > p { font-size: 13px; color: var(--mute); margin-bottom: 16px; }
 .finder li {
   display: grid;
   grid-template-columns: 96px 1fr auto;
