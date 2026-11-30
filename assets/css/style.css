@@ -988,6 +988,42 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 }
 .prose h2:first-child { margin-top: 0; }
 
+/* 关于页：能点开的说明 */
+.prose .qa {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 0;
+}
+.prose .qa:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.prose .qa summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.prose .qa summary::-webkit-details-marker { display: none; }
+.prose .qa summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.prose .qa[open] summary::after { content: "−"; color: var(--accent); }
+.prose .qa p { margin: 14px 0 22px; }
+.prose > h2 {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
 /* ===== 09 响应式 ===== */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; gap: 40px; align-items: start; padding: 56px 0 48px; }
