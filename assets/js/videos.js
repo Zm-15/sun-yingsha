@@ -57,15 +57,6 @@
     }).join("");
   }
 
-  function renderFinder() {
-    $("#finderList").innerHTML = SYS.findMore.map(function (f) {
-      var href = "https://search.bilibili.com/all?keyword=" + encodeURIComponent(f.keyword);
-      return '<li><span class="f-date">' + esc(f.date) + '</span>' +
-        '<span>' + esc(f.title) + '</span>' +
-        '<a href="' + href + '" target="_blank" rel="noopener noreferrer">B 站搜索</a></li>';
-    }).join("");
-  }
-
   function bind() {
     $("#vidList").addEventListener("click", function (e) {
       var btn = e.target.closest ? e.target.closest("[data-play]") : null;
@@ -91,7 +82,6 @@
 
   d.addEventListener("DOMContentLoaded", function () {
     renderList();
-    renderFinder();
     bind();
   });
 })(window, document);
