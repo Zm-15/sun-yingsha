@@ -106,7 +106,7 @@ git push -u origin main
   clip: { text: "那场球的比分", vid: "unique-id" } }   // 或 { text: "...", keyword: "..." }
 ```
 
-新增页面时，复制任一页面的 `<header>` 即可保持顶部导航一致；
+新增页面时，复制任一页面的 `<header>` / `<footer>` 即可保持导航与页脚一致；
 `common.js` 会按当前文件名自动给导航加上 `aria-current="page"`。
 
 ## 数据口径
