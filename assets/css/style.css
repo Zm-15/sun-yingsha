@@ -972,10 +972,6 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 
 /* ===== 07 关于 ===== */
 .about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 56px;
-  align-items: start;
   padding-top: 34px;
 }
 .prose p {
@@ -992,74 +988,10 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 }
 .prose h2:first-child { margin-top: 0; }
 
-.aside {
-  border-top: 2px solid var(--ink);
-  padding-top: 14px;
-}
-.aside h3 {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
-}
-.aside h3 { margin-top: 26px; }
-.aside h3:first-child { margin-top: 0; }
-.aside p, .aside li {
-  font-size: 12.5px;
-  line-height: 1.85;
-  color: var(--mute);
-}
-.aside ul { margin-top: 8px; }
-.aside li + li { margin-top: 6px; }
-.aside a {
-  color: var(--ink-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-}
-.aside a:hover { color: var(--accent); border-color: var(--accent); }
-
-.faq {
-  margin-top: 30px;
-  max-width: 44em;
-  border-top: 1px solid var(--line);
-}
-.faq details {
-  border-bottom: 1px solid var(--line);
-}
-.faq summary {
-  position: relative;
-  padding: 17px 40px 17px 0;
-  cursor: pointer;
-  list-style: none;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink);
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: "+";
-  position: absolute;
-  right: 4px;
-  top: 13px;
-  font-family: var(--mono);
-  font-size: 18px;
-  color: var(--mute);
-}
-.faq details[open] summary::after { content: "−"; color: var(--accent); }
-.faq details p {
-  padding: 0 40px 20px 0;
-  font-size: 13.5px;
-  line-height: 1.9;
-  color: var(--ink-2);
-  max-width: 44em;
-}
-
 /* ===== 09 响应式 ===== */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; gap: 40px; align-items: start; padding: 56px 0 48px; }
   .hero .portrait { max-width: 440px; margin: 6px auto 0; }
-  .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .pick { grid-template-columns: 80px 1fr 96px; }
   .pick__go { display: none; }
   .phases { grid-template-columns: repeat(2, 1fr); }
