@@ -315,7 +315,7 @@ window.SYS = {
     },
     {
       id: "tokyo-team-2019",
-      title: "我等的就是这一天，一战成名",
+      title: "我等的就是这一天 · 一战成名",
       date: "2019.11.10", event: "世界杯",
       matchup: "孙颖莎 — 伊藤美诚",
       score: "3 : 2",
