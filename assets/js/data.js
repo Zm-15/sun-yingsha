@@ -233,6 +233,24 @@ window.SYS = {
   /* 视频档案：bvid 有值可站内试看 */
   videos: [
     {
+      id: "yog2018-single",
+      title: "青奥会女单决赛 · 全场",
+      date: "2018.10.10", event: "青奥会",
+      matchup: "孙颖莎 — 平野美宇",
+      score: "4 : 1",
+      bvid: "BV1Hr421M7bJ",
+      why: "未满 18 岁，决赛 4 比 1 平野美宇，第五局 11 比 6 收尾。"
+    },
+    {
+      id: "yog2018-team",
+      title: "青奥会混合团体决赛 · 全场",
+      date: "2018.10.15", event: "青奥会",
+      matchup: "王楚钦 / 孙颖莎 — 张本智和 / 平野美宇",
+      score: "2 : 1",
+      bvid: "BV1a1421k7fL",
+      why: "孙颖莎 3 比 2 平野美宇，王楚钦 1 比 3 张本智和，混双定胜负。"
+    },
+    {
       id: "paris-mixed",
       title: "巴黎奥运会混双决赛 · 全场",
       date: "2024.07.30", event: "奥运会",
