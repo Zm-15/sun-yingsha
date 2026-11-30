@@ -68,14 +68,17 @@ python -m http.server 8000
 
 ## 发布到 GitHub Pages
 
+- 仓库：<https://github.com/Zm-15/sun-yingsha>
+- 线上地址：<https://zm-15.github.io/sun-yingsha/>
+
 ```bash
-git remote add origin https://github.com/<你的用户名>/sun-yingsha.git
+git remote add origin https://github.com/Zm-15/sun-yingsha.git
 git branch -M main
 git push -u origin main
 ```
 
-推上去之后，在仓库的 Settings → Pages 里把 Source 设成 `main` 分支根目录，
-等一两分钟就能用 `https://<用户名>.github.io/sun-yingsha/` 打开。
+推送后在仓库的 Settings → Pages 里把 Source 设成 `main` 分支根目录，
+等一两分钟就能用 `https://zm-15.github.io/sun-yingsha/` 打开。
 本站没有构建步骤，也没有需要改写的资源路径，可以直接这样部署。
 
 ## 怎么改内容
