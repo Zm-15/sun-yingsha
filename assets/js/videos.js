@@ -1,11 +1,9 @@
-/* 比赛视频页：按赛事分组 + 点击懒加载 B 站播放器 */
+/* 比赛视频页：按时间排序 + 点击懒加载 B 站播放器 */
 (function (w, d) {
   "use strict";
   var A = w.Archive;
   var SYS = w.SYS;
   var $ = A.$, esc = A.esc;
-
-  var ORDER = ["奥运会", "世乒赛", "世界杯", "亚运会"];
 
   function biliWatch(bvid) {
     return "https://www.bilibili.com/video/" + bvid;
@@ -37,24 +35,15 @@
       '<p>播放器由 B 站提供，版权归原上传者。加载不出来就点「去 B 站看」。</p>';
   }
 
-  /* 按赛事分组，保持奥运会 / 世乒赛 / 世界杯 / 亚运会的顺序 */
-  function renderList() {
-    var groups = [];
-    SYS.videos.forEach(function (v) {
-      var g = groups.filter(function (x) { return x.event === v.event; })[0];
-      if (!g) { g = { event: v.event, list: [] }; groups.push(g); }
-      g.list.push(v);
+  /* 按时间排序，从 2019 那道成名之战排到今天 */
+  function sorted() {
+    return SYS.videos.slice().sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
     });
-    groups.sort(function (a, b) {
-      var ia = ORDER.indexOf(a.event), ib = ORDER.indexOf(b.event);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
+  }
 
-    $("#vidList").innerHTML = groups.map(function (g) {
-      return '<h3 class="vid-group">' + esc(g.event) +
-        '<span>' + g.list.length + ' 场</span></h3>' +
-        g.list.map(vidHTML).join("");
-    }).join("");
+  function renderList() {
+    $("#vidList").innerHTML = sorted().map(vidHTML).join("");
   }
 
   function bind() {
