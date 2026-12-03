@@ -1,0 +1,78 @@
+/* =========================================================
+   登录 / 注册页样式（auth/auth.css）
+   沿用全站的纸质白底、细线、方形控件，不引入色块
+   ========================================================= */
+
+.auth-form {
+  max-width: 420px;
+  padding: 44px 0 20px;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.16s ease;
+}
+
+.field input::placeholder {
+  color: #b7c0c7;
+}
+
+.field input:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.field input[aria-invalid="true"] {
+  border-bottom-color: var(--accent);
+}
+
+.auth-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.auth-alt {
+  margin-top: 24px;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+.auth-alt a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+}
+
+.auth-alt a:hover {
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .auth-form {
+    max-width: none;
+    padding-top: 32px;
+  }
+  .field {
+    margin-bottom: 20px;
+  }
+}

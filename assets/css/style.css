@@ -1124,6 +1124,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
 
   .site-foot { margin-top: 60px; }
   .foot__inner { flex-direction: column-reverse; align-items: flex-start; gap: 12px; padding: 22px var(--pad) 26px; }
+  .foot__nav { gap: 4px 14px; }
 
   .vid__main { grid-template-columns: 1fr; }
   .vid__score { width: 96px; }
