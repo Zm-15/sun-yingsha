@@ -123,6 +123,12 @@
     var lPwd = d.getElementById("loginPwd");
     var lBtn = d.getElementById("loginBtn");
 
+    /* 已经登录过就不必再登一次，直接进门 */
+    if (alreadyIn()) {
+      backTo();
+      return;
+    }
+
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
