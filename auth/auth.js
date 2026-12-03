@@ -11,6 +11,8 @@
 
   var KEY_USERS = "sy_users";
   var KEY_TOKEN = "sy_token";
+  var KEY_SESSION = "sy_session";
+  var NEXT_ALLOWED = ["index.html", "journey.html", "matches.html", "videos.html", "about.html"];
 
   function readUsers() {
     try {
@@ -78,12 +80,40 @@
     if (input) input.setAttribute("aria-invalid", bad ? "true" : "false");
   }
 
-  function done(text) {
+  /* 登录成功后回哪一页：带 ?next= 就回原来那页，否则回首页 */
+  function backTo() {
+    var next = "";
     try {
-      w.localStorage.setItem(KEY_TOKEN, "1");
+      next = new w.URLSearchParams(w.location.search).get("next") || "";
     } catch (e) {}
-    w.alert(text);
-    w.location.href = "../index.html";
+    w.location.href = NEXT_ALLOWED.indexOf(next) > -1 ? "../" + next : "../index.html";
+  }
+
+  /* 记住登录状态，全站导航据此显示用户名 / 退出 */
+  function remember(name, token) {
+    try {
+      w.localStorage.setItem(KEY_TOKEN, token || "1");
+      w.localStorage.setItem(
+        KEY_SESSION,
+        JSON.stringify({ name: name, at: Date.now() })
+      );
+    } catch (e) {}
+  }
+
+  function done(name) {
+    remember(name);
+    w.alert("登录成功");
+    backTo();
+  }
+
+  /* 已经登录了就不必再登一次 */
+  function alreadyIn() {
+    try {
+      var s = JSON.parse(w.localStorage.getItem(KEY_SESSION) || "null");
+      return s && s.name ? s.name : "";
+    } catch (e) {
+      return "";
+    }
   }
 
   /* ---------------- 登录 ---------------- */
@@ -130,18 +160,15 @@
               w.alert("密码不正确");
               return;
             }
-            done("登录成功");
+            done(hit.username);
             return;
           }
 
           if (r.ok) {
-            if (r.data && r.data.access_token) {
-              try {
-                w.localStorage.setItem(KEY_TOKEN, r.data.access_token);
-              } catch (err) {}
-            }
+            var who = (r.data && (r.data.username || (r.data.user && r.data.user.username))) || account;
+            remember(who, r.data && r.data.access_token);
             w.alert("登录成功");
-            w.location.href = "../index.html";
+            backTo();
             return;
           }
 

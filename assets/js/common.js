@@ -80,16 +80,73 @@
     });
   }
 
+  /* ---------------- 登录状态（全站共用一份） ---------------- */
+  var SESSION_KEY = "sy_session";
+  var NEXT_ALLOWED = ["index.html", "journey.html", "matches.html", "videos.html", "about.html"];
+
+  function currentFile() {
+    return w.location.pathname.split("/").pop() || "index.html";
+  }
+
+  function session() {
+    try {
+      var s = JSON.parse(w.localStorage.getItem(SESSION_KEY) || "null");
+      return s && s.name ? s : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clearSession() {
+    try {
+      w.localStorage.removeItem(SESSION_KEY);
+      w.localStorage.removeItem("sy_token");
+    } catch (e) {}
+  }
+
+  /* 顶部与页脚的「登录」跟着登录状态走：未登录→带去当前页，登录后→退出 */
+  function initAccount() {
+    var ses = session();
+    var file = currentFile();
+    var links = $$("a").filter(function (a) {
+      var h = a.getAttribute("href") || "";
+      return h === "auth/login.html" || h === "login.html";
+    });
+    if (!links.length) return;
+
+    links.forEach(function (a) {
+      if (ses) {
+        a.textContent = "退出";
+        a.className = "nav__out";
+        a.setAttribute("href", "#");
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          clearSession();
+          w.location.reload();
+        });
+        var who = d.createElement("span");
+        who.className = "nav__user";
+        who.textContent = ses.name;
+        a.parentNode.insertBefore(who, a);
+      } else if (a.getAttribute("href") === "auth/login.html" && NEXT_ALLOWED.indexOf(file) > -1) {
+        a.setAttribute("href", "auth/login.html?next=" + file);
+      }
+    });
+  }
+
   d.addEventListener("DOMContentLoaded", function () {
     markCurrent();
     initNav();
     initYear();
+    initAccount();
   });
 
   w.Archive = {
     $: $,
     $$: $$,
     esc: esc,
+    session: session,
+    clearSession: clearSession,
     sys: SYS
   };
 })(window, document);

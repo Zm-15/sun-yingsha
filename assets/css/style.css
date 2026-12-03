@@ -239,6 +239,15 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
   font-weight: 700;
 }
 .nav a[aria-current="page"]::after { transform: scaleX(1); }
+/* 登录后导航里显示的用户名 */
+.nav__user {
+  font-size: 12.5px;
+  color: var(--mute);
+  letter-spacing: 0.02em;
+}
+.nav a.nav__out { color: var(--mute); }
+.nav a.nav__out:hover { color: var(--accent); }
+.nav a.nav__out::after { display: none; }
 
 .nav-toggle {
   display: none;
@@ -1055,6 +1064,7 @@ section[id], [id^="vid-"] { scroll-margin-top: 84px; }
     font-size: 15px;
   }
   .nav a::after { display: none; }
+  .nav__user { padding: 14px 0 0; }
   .nav-toggle { display: flex; }
 
   .phases { grid-template-columns: 1fr; }
